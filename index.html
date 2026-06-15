@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Road Management System - Priority Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🛣️ Road Management System</h1>
+            <p class="subtitle">Priority-based Road Maintenance Calculator</p>
+        </header>
+
+        <!-- Input Section -->
+        <section class="input-section">
+            <h2>Add Road Information</h2>
+            
+            <div class="road-input-container" id="roadInputContainer">
+                <!-- Road inputs will be added here dynamically -->
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-add" onclick="addRoadInput()">+ Add Road</button>
+                <button class="btn btn-calculate" onclick="calculatePriority()">📊 Calculate Priority</button>
+                <button class="btn btn-reset" onclick="resetForm()">🔄 Reset All</button>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section class="results-section" id="resultsSection" style="display: none;">
+            <h2>Results & Analysis</h2>
+
+            <!-- Results Table -->
+            <div class="table-container">
+                <table class="results-table" id="resultsTable">
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Road Name</th>
+                            <th>Status</th>
+                            <th>Priority Score</th>
+                            <th>Traffic Rating</th>
+                            <th>Damage Rating</th>
+                            <th>Population Rating</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- Results will be inserted here -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="charts-grid">
+                <div class="chart-container">
+                    <h3>Traffic Rating Distribution</h3>
+                    <canvas id="trafficChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3>Damage Rating Distribution</h3>
+                    <canvas id="damageChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3>Population Rating Distribution</h3>
+                    <canvas id="populationChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3>Priority Score Distribution</h3>
+                    <canvas id="priorityChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Info Section -->
+        <section class="info-section">
+            <h3>Priority Scoring Information</h3>
+            <div class="info-grid">
+                <div class="info-box">
+                    <h4>🔴 CRITICAL (≥7.5)</h4>
+                    <p>Needs urgent maintenance</p>
+                </div>
+                <div class="info-box">
+                    <h4>🟠 HIGH (5.5 - 7.49)</h4>
+                    <p>High priority maintenance</p>
+                </div>
+                <div class="info-box">
+                    <h4>🟡 MEDIUM (3.5 - 5.49)</h4>
+                    <p>Medium priority maintenance</p>
+                </div>
+                <div class="info-box">
+                    <h4>🟢 LOW (< 3.5)</h4>
+                    <p>Low priority maintenance</p>
+                </div>
+            </div>
+            <p class="formula">
+                <strong>Formula:</strong> Priority = (Traffic × 0.5) + (Damage × 0.3) + (Population × 0.2)
+            </p>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Road Management System v1.0 | Built with ❤️</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
